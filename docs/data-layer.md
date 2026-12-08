@@ -2,7 +2,7 @@
 
 Слой данных состоит из **репозиториев** (инкапсулируют SQL и psycopg2) и
 **контроллеров** (тонкая бизнес-логика поверх репозиториев). Каждый домен —
-`users`, `coworking`, `club` — оформлен как пакет:
+`users`, `coworking`, `club`, `activities`, `services` — оформлен как пакет:
 
 ```
 repositories/<domain>/
@@ -12,7 +12,7 @@ repositories/<domain>/
 └── postgres.py   # реализация на psycopg2
 ```
 
-Все три Postgres-репозитория принимают одно и то же соединение
+Все Postgres-репозитории принимают одно и то же соединение
 `psycopg2.extensions.connection`, созданное в `src/bot/main.py`. Работа ведётся
 синхронно (psycopg2) внутри async-обработчиков.
 
@@ -86,6 +86,56 @@ class ClubInfo:
     additional_links: list[ButtonLinks]
 ```
 
+### activities (`repositories/activities/models.py`)
+
+```python
+ACTIVITY_KINDS = Literal["event", "course"]
+
+class ActivitiesError(Exception): ...
+class ActivityNotFound(ActivitiesError): ...     # активности нет
+class AlreadyRegistered(ActivitiesError): ...    # пользователь уже записан
+class NotRegistered(ActivitiesError): ...        # пользователь не записан
+class AlreadyCheckedIn(ActivitiesError): ...     # посещение уже отмечено
+class ActivityIsFull(ActivitiesError): ...       # свободных мест нет
+
+@dataclass
+class Activity:
+    id: int
+    kind: str                  # event | course
+    title: str
+    description: str
+    place: str
+    starts_at: datetime
+    ends_at: datetime | None = None
+    capacity: int | None = None
+    registered_count: int = 0
+    # свойства: seats_left, is_full
+
+@dataclass
+class ActivityRegistration:
+    activity_id: int
+    user_id: int
+    registered_at: datetime
+    checked_in_at: datetime | None = None
+    # свойство: is_checked_in
+
+@dataclass
+class UserActivity:            # элемент раздела «Мои записи»
+    activity: Activity
+    registration: ActivityRegistration
+```
+
+### services (`repositories/services/models.py`)
+
+```python
+@dataclass
+class ITAMService:
+    key_name: str
+    title: str
+    description: str
+    link: str | None = None
+```
+
 ## Репозиторий пользователей (`UserRepositoryPostgres`)
 
 Интерфейс — `UserRepositoryBase` (ABC в `users/base.py`). Ключевые методы:
@@ -140,6 +190,33 @@ class ClubInfo:
 > из `CallbackData`, ограниченной `Literal`, но при расширении списка клубов это
 > надо держать в голове. См. [development.md](development.md#известные-нюансы).
 
+## Репозиторий активностей (`ActivitiesRepositoryPostgres`)
+
+Интерфейс — `ActivitiesRepositoryBase`.
+
+| Метод | Описание |
+|-------|----------|
+| `get_activities(kind=None, actual_only=True)` | Каталог активностей (`kind` — `event`/`course`); при `actual_only` только предстоящие; сортировка по `starts_at` |
+| `get_activity(activity_id)` | Карточка активности или `None` |
+| `search_activities(search_query, actual_only=True)` | Поиск по `title` / `description` / `place` через `ilike` |
+| `get_registration(activity_id, tg_id)` | Запись пользователя или `None` |
+| `get_user_registrations(tg_id)` | Список `UserActivity` (раздел «Мои записи») |
+| `register_user(activity_id, tg_id)` | Запись на активность: блокирует строку `activities` (`for update`), проверяет дубль и лимит мест; кидает `ActivityNotFound` / `AlreadyRegistered` / `ActivityIsFull` |
+| `cancel_registration(activity_id, tg_id)` | Удаляет запись; кидает `NotRegistered`, если записи нет |
+| `check_in_user(activity_id, tg_id)` | Проставляет `checked_in_at`; кидает `NotRegistered` / `AlreadyCheckedIn` |
+
+Все методы, меняющие данные, делают `commit` при успехе и `rollback` при
+исключении (иначе `for update`-блокировка осталась бы висеть в транзакции).
+
+## Репозиторий сервисов ITAM (`ITAMServicesRepositoryPostgres`)
+
+Интерфейс — `ITAMServicesRepositoryBase`.
+
+| Метод | Описание |
+|-------|----------|
+| `get_services()` | Активные сервисы (`is_active = true`) в порядке `sort_order`, `title` |
+| `get_service(key_name)` | Сервис по ключу или `None` |
+
 ## Контроллеры
 
 ### `CoworkingController` (`controllers/coworking.py`)
@@ -158,6 +235,15 @@ class ClubInfo:
 - `get_club_info(club)`;
 - `is_subscribed(tg_id, club)` / `set_club_notifications(...)`;
 - `get_club_subscribed(club)`.
+
+### `ActivitiesController` (`controllers/activities.py`)
+
+Тонкая обёртка над `ActivitiesRepositoryBase` (в конструкторе также принимает
+`UserRepositoryBase`): `get_activities(kind)`, `search(query)`,
+`get_activity(id)`, `get_registration(id, tg_id)`, `get_my_activities(tg_id)`,
+`register(id, tg_id)`, `cancel(id, tg_id)`, `check_in(id, tg_id)`.
+Исключения домена (`ActivityIsFull`, `AlreadyRegistered`, …) пробрасываются в
+обработчики без изменений.
 
 ### `UserController` (`controllers/user.py`)
 

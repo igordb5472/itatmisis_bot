@@ -14,6 +14,9 @@ telegram_users 1───* coworking         (responsible_id → telegram_users.
 telegram_users 1───* admin_invite_codes(admin_id → telegram_users.id, on delete cascade)
 clubs          1───* clubs_additional_links (club_id → clubs.id, on delete cascade)
 telegram_users *───* admin_rights      (через admin_rights_users)
+activities     1───* activity_registrations (activity_id → activities.id, on delete cascade)
+telegram_users 1───* activity_registrations (user_id → telegram_users.id, on delete cascade)
+itam_services                          (справочник сервисов ITAM, без связей)
 ```
 
 ## Таблицы
@@ -137,6 +140,58 @@ telegram_users *───* admin_rights      (через admin_rights_users)
 | `user_id` | BIGINT → `telegram_users.id` | Пользователь (cascade) |
 | `right_id` | BIGINT → `admin_rights.id` | Право (cascade) |
 
+### `activities`
+
+Каталог активностей ITAM: мероприятия и курсы.
+
+| Колонка | Тип | Описание |
+|---------|-----|----------|
+| `id` | serial PK | Идентификатор активности |
+| `kind` | text NOT NULL | `event` (мероприятие) или `course` (курс), проверяется `check`-ограничением |
+| `title` | text NOT NULL | Название |
+| `description` | text NOT NULL | Описание для карточки |
+| `place` | text NOT NULL | Место проведения |
+| `starts_at` | timestamptz NOT NULL | Дата и время начала |
+| `ends_at` | timestamptz | Дата и время окончания (nullable) |
+| `capacity` | integer | Максимум участников (`NULL` — без ограничения) |
+| `created_at` | timestamptz NOT NULL | Время создания |
+
+### `activity_registrations`
+
+Записи пользователей на активности (запись + чек-ин).
+
+| Колонка | Тип | Описание |
+|---------|-----|----------|
+| `id` | serial PK | Идентификатор записи |
+| `activity_id` | BIGINT → `activities.id` | Активность (cascade) |
+| `user_id` | BIGINT → `telegram_users.id` | Пользователь (cascade) |
+| `registered_at` | timestamptz NOT NULL | Когда записался |
+| `checked_in_at` | timestamptz | Когда отмечено посещение (`NULL` — не отмечено) |
+
+> Уникальность `(activity_id, user_id)` гарантирует одну запись пользователя на
+> активность. Количество мест контролируется в
+> `ActivitiesRepositoryPostgres.register_user` (блокировка строки `activities`
+> через `for update`).
+
+### `itam_services`
+
+Справочник сервисов ITAM, доступных с главного экрана (менторская программа и др.).
+
+| Колонка | Тип | Описание |
+|---------|-----|----------|
+| `id` | serial PK | Идентификатор |
+| `key_name` | text NOT NULL UNIQUE | Ключ сервиса (`mentorship`, `internships`, …) |
+| `title` | text NOT NULL | Название кнопки/заголовок карточки |
+| `description` | text NOT NULL | Описание сервиса |
+| `link` | text | Ссылка (nullable — сервис описан только текстом) |
+| `is_active` | boolean NOT NULL | Показывать ли сервис |
+| `sort_order` | integer NOT NULL | Порядок вывода |
+| `created_at` | timestamptz NOT NULL | Время создания |
+
+> `create_tables.sql` заполняет справочник сервисов (`mentorship`,
+> `internships`, `coworking`, `digest`) через `on conflict (key_name) do nothing`
+> и добавляет три демо-активности, если таблица `activities` пуста.
+
 ## Применение схемы и обслуживание
 
 ```bash
@@ -162,3 +217,5 @@ psql -h localhost -U your_user -d your_db_name < backup.sql
 - `coworking` → `CoworkingRepositoryPostgres`.
 - `clubs` / `clubs_additional_links` / `subscriptions` (клубные флаги) →
   `ClubRepositoryPostgres`.
+- `activities` / `activity_registrations` → `ActivitiesRepositoryPostgres`.
+- `itam_services` → `ITAMServicesRepositoryPostgres`.

@@ -21,6 +21,8 @@ src/
 - `handlers/` - обработчики команд и сообщений
   - `common.py` - общие команды (старт, помощь и т.д.)
   - `coworking.py` - управление коворкинг-пространством
+  - `activities.py` - каталог активностей, запись и чек-ин
+  - `services.py` - сервисы ITAM (менторская программа и др.)
   - `profile.py` - управление профилем пользователя
   - `club.py` - управление клубом
   - `itam.py` - специальные команды ITAM
@@ -30,6 +32,8 @@ src/
   - `user.py` - обработка пользователей
   - `coworking_controller.py` - управление коворкингом
   - `club_controller.py` - управление клубом
+  - `activities_controller.py` - контроллер активностей
+  - `services_repo.py` - репозиторий сервисов ITAM
   - `locale.py` - локализация
   - `scheduler.py` - планировщик задач
   - `settings.py` - настройки
@@ -41,6 +45,7 @@ src/
 - Управление пользователями
 - Управление коворкинг-пространством
 - Управление клубом
+- Каталог активностей: запись, отмена записи, чек-ин
 - Система бронирования
 
 ### repositories/
@@ -48,6 +53,8 @@ src/
 - `users.py` - работа с пользователями
 - `coworking.py` - работа с коворкинг-пространством
 - `club.py` - работа с клубом
+- `activities.py` - активности и записи на них
+- `services.py` - сервисы ITAM
 
 ### utils/
 Вспомогательные функции и утилиты:
@@ -61,6 +68,8 @@ src/
 - `UserMiddleware` - обработка пользователей и их профилей
 - `CoworkingMiddleware` - управление коворкинг-пространством
 - `ClubMiddleware` - управление клубом
+- `ActivitiesMiddleware` - контроллер активностей (`activities_controller`)
+- `ITAMServicesMiddleware` - репозиторий сервисов ITAM (`services_repo`)
 - `Localization` - многоязычная поддержка
 - `SettingsMiddleware` - настройки бота
 - `BotMiddleware` - основной функционал
@@ -69,6 +78,8 @@ src/
 ### Обработчики
 - Общие команды (/start, /help)
 - Управление коворкингом (бронирование, статус)
+- Каталог активностей, запись и чек-ин
+- Сервисы ITAM (менторская программа и др.)
 - Управление профилем
 - Клубные мероприятия
 - Специальные команды ITAM
@@ -78,6 +89,8 @@ src/
 - `UserRepositoryPostgres` - работа с пользователями
 - `CoworkingRepositoryPostgres` - работа с коворкингом
 - `ClubRepositoryPostgres` - работа с клубом
+- `ActivitiesRepositoryPostgres` - активности и записи
+- `ITAMServicesRepositoryPostgres` - сервисы ITAM
 
 ## Разработка
 

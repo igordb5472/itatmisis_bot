@@ -12,18 +12,18 @@ PYTHON ?= $(if $(VENV_PYTHON),$(VENV_PYTHON),python)
 
 .PHONY: i18n
 i18n:
-	pybabel extract --input-dirs='$(bot_dir)' -o '$(translations_dir)/messages.pot'
-	pybabel init -i $(translations_dir)/messages.pot -d $(translations_dir) -D messages -l ru
-	pybabel init -i $(translations_dir)/messages.pot -d $(translations_dir) -D messages -l en
+	$(PYTHON) -m babel.messages.frontend extract --input-dirs='$(bot_dir)' -o '$(translations_dir)/messages.pot'
+	$(PYTHON) -m babel.messages.frontend init -i $(translations_dir)/messages.pot -d $(translations_dir) -D messages -l ru
+	$(PYTHON) -m babel.messages.frontend init -i $(translations_dir)/messages.pot -d $(translations_dir) -D messages -l en
 
 .PHONY: i18n-compile
 i18n-compile:
-	pybabel compile -d $(translations_dir) -D messages
+	$(PYTHON) -m babel.messages.frontend compile -d $(translations_dir) -D messages
 
 .PHONY: i18n-update
 i18n-update:
-	pybabel extract --input-dirs='$(bot_dir)' -o '$(translations_dir)/messages.pot'
-	pybabel update -i $(translations_dir)/messages.pot -d $(translations_dir) -D messages
+	$(PYTHON) -m babel.messages.frontend extract --input-dirs='$(bot_dir)' -o '$(translations_dir)/messages.pot'
+	$(PYTHON) -m babel.messages.frontend update -i $(translations_dir)/messages.pot -d $(translations_dir) -D messages
 
 .PHONY: prod-build
 prod-build:

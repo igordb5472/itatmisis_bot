@@ -74,6 +74,38 @@
    - button_name (text) - название кнопки
    - created_at (timestamp) - время создания
 
+10. `activities` - каталог активностей (мероприятия и курсы)
+    - id (serial) - уникальный идентификатор
+    - kind (text) - `event` или `course`
+    - title (text) - название
+    - description (text) - описание для карточки
+    - place (text) - место проведения
+    - starts_at (timestamptz) - начало
+    - ends_at (timestamptz) - окончание (nullable)
+    - capacity (integer) - максимум участников (nullable)
+    - created_at (timestamptz) - время создания
+
+11. `activity_registrations` - записи и чек-ины пользователей
+    - id (serial) - уникальный идентификатор
+    - activity_id (BIGINT) - ID активности
+    - user_id (BIGINT) - ID пользователя
+    - registered_at (timestamptz) - когда записался
+    - checked_in_at (timestamptz) - когда отмечено посещение (nullable)
+    - unique (activity_id, user_id) - одна запись на активность
+
+12. `itam_services` - сервисы ITAM с главного экрана
+    - id (serial) - уникальный идентификатор
+    - key_name (text, unique) - ключ сервиса
+    - title (text) - название
+    - description (text) - описание
+    - link (text) - ссылка (nullable)
+    - is_active (boolean) - показывать ли сервис
+    - sort_order (integer) - порядок вывода
+    - created_at (timestamptz) - время создания
+
+> Скрипт также заполняет `itam_services` (менторская программа, стажировки,
+> коворкинг, дайджест) и добавляет три демо-активности, если каталог пуст.
+
 ## Поднятие базы данных
 
 ### Локально

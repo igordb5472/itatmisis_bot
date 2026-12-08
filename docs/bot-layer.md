@@ -5,8 +5,8 @@
 
 ```python
 dp.include_routers(
-    common.router, coworking.router, profile.router,
-    club.router, itam.router, broadcast.router,
+    common.router, coworking.router, activities.router, services.router,
+    profile.router, club.router, itam.router, broadcast.router,
 )
 ```
 
@@ -138,6 +138,49 @@ dp.include_routers(
 > Информация о клубе берётся из таблицы `clubs` по `name`, совпадающему со
 > значением `club` в callback (например `hack_club`). Значит, строки клубов в БД
 > должны иметь `name`, совпадающие с этими ключами.
+
+## activities (`handlers/activities.py`)
+
+Каталог активностей ITAM: мероприятия и курсы, запись и чек-ин. Работает через
+`ActivitiesController` (кладётся middleware `ActivitiesMiddleware`).
+
+FSM: `ActivitiesSearchForm.query` — ввод поискового запроса.
+
+Сценарии:
+
+1. **Меню** — `MainMenuCallback(activities)` и `ActivitiesMenuCallback(menu)`:
+   `activities_menu_keyboard()` — «Мероприятия», «Курсы», «Найти активность»,
+   «Мои записи», «Назад».
+2. **Каталог** — `ActivitiesMenuCallback(list, kind=event|course)`:
+   `activities_controller.get_activities(kind)` → `activities_list_keyboard(...)`
+   (по кнопке на активность).
+3. **Поиск** — `ActivitiesMenuCallback(find)` → состояние
+   `ActivitiesSearchForm.query` → `activities_controller.search(query)` (по
+   названию, описанию и месту); результаты выводятся списком, при пустом
+   результате — сообщение «ничего не найдено».
+4. **Карточка** — `ActivityCallback(card)`: тип активности, дата и время, место,
+   описание, количество мест и статус записи (`activity_card_text`).
+5. **Запись** — `ActivityCallback(register)`: `activities_controller.register(...)`;
+   при успехе в карточку добавляется блок «✅ Запись подтверждена!» и toast;
+   `ActivityIsFull` / `AlreadyRegistered` показываются пользователю.
+6. **Чек-ин** — `ActivityCallback(checkin)`: проставляет `checked_in_at`, в
+   карточке появляется «✅ Посещение отмечено!»; отдельно обрабатываются
+   повторный чек-ин (`AlreadyCheckedIn`) и чек-ин без записи (`NotRegistered`).
+7. **Отмена записи** — `ActivityCallback(cancel)`.
+8. **Мои записи** — `ActivitiesMenuCallback(my)`:
+   `get_my_activities(tg_id)` → `my_activities_text` + `activities_my_keyboard`.
+
+## services (`handlers/services.py`)
+
+Сервисы ITAM, доступные с главного экрана. Работает напрямую с
+`ITAMServicesRepositoryBase` (middleware `ITAMServicesMiddleware` кладёт
+`services_repo` в `data`), без контроллера — как `profile.py` с `user_repo`.
+
+1. **Меню** — `MainMenuCallback(services)` и `ITAMServicesCallback(menu)`:
+   `itam_services_keyboard(services)` — по кнопке на сервис (менторская
+   программа, стажировки, коворкинг, дайджест).
+2. **Карточка сервиса** — `ITAMServicesCallback(card, key_name)`: заголовок и
+   описание; если у сервиса есть `link` — кнопка-ссылка «🚀 Перейти».
 
 ## itam (`handlers/itam.py`)
 

@@ -10,7 +10,9 @@ COWORKING_ACTIONS = tp.Literal[
     "info", "status", "subscribe", "unsubscribe", "admin_menu"
 ]
 
-AVALIABLE_MENUS = tp.Literal["menu", "coworking", "profile", "help", "clubs", "ITAM"]
+AVALIABLE_MENUS = tp.Literal[
+    "menu", "coworking", "activities", "services", "profile", "help", "clubs", "ITAM"
+]
 
 AVALIABLE_CLUBS = tp.Literal["hack_club", "design_club", "gamedev_club", "ai_club", "robot_club", "acm_club"]
 
@@ -42,8 +44,20 @@ def menu_keyboard() -> types.InlineKeyboardMarkup:
     )
     builder.row(
         types.InlineKeyboardButton(
+            text=_("🗓 Активности"),
+            callback_data=MainMenuCallback(next_menu_prefix="activities").pack(),
+        ),
+    )
+    builder.row(
+        types.InlineKeyboardButton(
             text=_("🤍 ITAM"),
             callback_data=MainMenuCallback(next_menu_prefix="ITAM").pack(),
+        ),
+    )
+    builder.row(
+        types.InlineKeyboardButton(
+            text=_("🧩 Сервисы ITAM"),
+            callback_data=MainMenuCallback(next_menu_prefix="services").pack(),
         ),
     )
     builder.row(

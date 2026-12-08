@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2024-06-05 23:35+0300\n"
+"POT-Creation-Date: 2026-12-08 22:31+0300\n"
 "PO-Revision-Date: 2024-02-05 23:44+0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -17,6 +17,200 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.14.0\n"
+
+#: src/bot/handlers/activities.py:50
+msgid "📚 Курс"
+msgstr "📚 Course"
+
+#: src/bot/handlers/activities.py:51
+msgid "🗓 Мероприятие"
+msgstr "🗓 Event"
+
+#: src/bot/handlers/activities.py:67
+msgid "Записалось: {count}"
+msgstr "Registered: {count}"
+
+#: src/bot/handlers/activities.py:69
+msgid "Мест нет ({registered}/{capacity})"
+msgstr "No seats left ({registered}/{capacity})"
+
+#: src/bot/handlers/activities.py:73
+msgid "Свободных мест: {left} из {capacity}"
+msgstr "Seats available: {left} of {capacity}"
+
+#: src/bot/handlers/activities.py:82
+msgid "Ты пока не записан(а)"
+msgstr "You are not signed up yet"
+
+#: src/bot/handlers/activities.py:84
+msgid "✅ Запись есть, посещение отмечено"
+msgstr "✅ Signed up, attendance confirmed"
+
+#: src/bot/handlers/activities.py:85
+msgid "✅ Ты записан(а)"
+msgstr "✅ You are signed up"
+
+#: src/bot/handlers/activities.py:94
+msgid ""
+"<b>{kind}</b>: {title}\n"
+"\n"
+"📅 <b>Когда:</b> {date}\n"
+"📍 <b>Где:</b> {place}\n"
+"\n"
+"{description}\n"
+"\n"
+"👥 {seats}\n"
+"📝 <b>Твоя запись:</b> {status}"
+msgstr ""
+"<b>{kind}</b>: {title}\n"
+"\n"
+"📅 <b>When:</b> {date}\n"
+"📍 <b>Where:</b> {place}\n"
+"\n"
+"{description}\n"
+"\n"
+"👥 {seats}\n"
+"📝 <b>Your registration:</b> {status}"
+
+#: src/bot/handlers/activities.py:147
+msgid ""
+"🗓 <b>Активности ITAM</b>\n"
+"\n"
+"Здесь можно найти мероприятия и курсы, посмотреть дату, место и описание, "
+"записаться и отметить посещение."
+msgstr ""
+"🗓 <b>ITAM activities</b>\n"
+"\n"
+"Here you can find events and courses, check the date, place and "
+"description, sign up and check in."
+
+#: src/bot/handlers/activities.py:167
+msgid ""
+"🗓 <b>Каталог активностей</b>\n"
+"\n"
+"Выбери активность, чтобы открыть карточку:"
+msgstr ""
+"🗓 <b>Activity catalog</b>\n"
+"\n"
+"Pick an activity to open its card:"
+
+#: src/bot/handlers/activities.py:173
+msgid "Пока нет предстоящих активностей в этом разделе. Загляни позже!"
+msgstr "No upcoming activities in this section yet. Come back later!"
+
+#: src/bot/handlers/activities.py:186
+msgid ""
+"🔎 Отправь название мероприятия, курса или место проведения — я поищу по "
+"каталогу."
+msgstr "🔎 Send the name of an event, course or place — I will search the catalog."
+
+#: src/bot/handlers/activities.py:204
+msgid "Слишком короткий запрос: нужно минимум 2 символа"
+msgstr "The query is too short: at least 2 characters are required"
+
+#: src/bot/handlers/activities.py:211
+msgid "По запросу «{query}» ничего не найдено"
+msgstr "Nothing found for “{query}”"
+
+#: src/bot/handlers/activities.py:216
+msgid "🔎 Результаты поиска по запросу «{query}»:"
+msgstr "🔎 Search results for “{query}”:"
+
+#: src/bot/handlers/activities.py:223
+msgid "📝 <b>Мои записи</b>"
+msgstr "📝 <b>My registrations</b>"
+
+#: src/bot/handlers/activities.py:227
+msgid "посещение отмечено"
+msgstr "attendance confirmed"
+
+#: src/bot/handlers/activities.py:229
+msgid "посещение не отмечено"
+msgstr "attendance not confirmed"
+
+#: src/bot/handlers/activities.py:232
+msgid ""
+"• {title} — {date}\n"
+"   {place}, {status}"
+msgstr ""
+"• {title} — {date}\n"
+"   {place}, {status}"
+
+#: src/bot/handlers/activities.py:253
+msgid "📝 У тебя пока нет записей. Выбери активность в каталоге и запишись!"
+msgstr ""
+"📝 You have no registrations yet. Pick an activity in the catalog and sign "
+"up!"
+
+#: src/bot/handlers/activities.py:269 src/bot/handlers/activities.py:285
+#: src/bot/handlers/activities.py:293 src/bot/handlers/activities.py:322
+#: src/bot/handlers/activities.py:351
+msgid "Активность не найдена"
+msgstr "Activity not found"
+
+#: src/bot/handlers/activities.py:290
+msgid "Свободных мест больше нет 😔"
+msgstr "No seats left 😔"
+
+#: src/bot/handlers/activities.py:296
+msgid "Ты уже записан(а) на эту активность"
+msgstr "You are already signed up for this activity"
+
+#: src/bot/handlers/activities.py:297
+msgid "Ты уже записан(а)"
+msgstr "You are already signed up"
+
+#: src/bot/handlers/activities.py:299
+msgid ""
+"✅ <b>Запись подтверждена!</b>\n"
+"{title} — {date}"
+msgstr ""
+"✅ <b>Registration confirmed!</b>\n"
+"{title} — {date}"
+
+#: src/bot/handlers/activities.py:303
+msgid "Запись подтверждена ✅"
+msgstr "Registration confirmed ✅"
+
+#: src/bot/handlers/activities.py:327
+msgid "Ты не был(а) записан(а) на эту активность"
+msgstr "You were not signed up for this activity"
+
+#: src/bot/handlers/activities.py:328
+msgid "Ты не записан(а)"
+msgstr "You are not signed up"
+
+#: src/bot/handlers/activities.py:330
+msgid "❌ <b>Запись отменена:</b> {title}"
+msgstr "❌ <b>Registration cancelled:</b> {title}"
+
+#: src/bot/handlers/activities.py:333
+msgid "Запись отменена"
+msgstr "Registration cancelled"
+
+#: src/bot/handlers/activities.py:357
+msgid "Сначала запишись на активность"
+msgstr "Sign up for the activity first"
+
+#: src/bot/handlers/activities.py:361
+msgid "Посещение уже было отмечено ранее"
+msgstr "Attendance has already been confirmed"
+
+#: src/bot/handlers/activities.py:362
+msgid "Посещение уже отмечено"
+msgstr "Attendance already confirmed"
+
+#: src/bot/handlers/activities.py:364
+msgid ""
+"✅ <b>Посещение отмечено!</b>\n"
+"{title} — {date}"
+msgstr ""
+"✅ <b>Attendance confirmed!</b>\n"
+"{title} — {date}"
+
+#: src/bot/handlers/activities.py:368
+msgid "Посещение отмечено ✅"
+msgstr "Attendance confirmed ✅"
 
 #: src/bot/handlers/broadcast.py:41 src/bot/handlers/broadcast.py:192
 msgid "broadcast menu text"
@@ -37,7 +231,7 @@ msgstr ""
 msgid "Введите дату и время в формате YYYY-MM-DD HH:MM"
 msgstr ""
 
-#: src/bot/handlers/broadcast.py:129
+#: src/bot/handlers/broadcast.py:129 src/bot/handlers/profile.py:396
 msgid "Неверный формат даты"
 msgstr ""
 
@@ -79,8 +273,8 @@ msgstr ""
 #: src/bot/handlers/common.py:43
 msgid ""
 "Вы получили права админисратора\n"
-"    почти в каждом разделе бота есть меню администратора, которое "
-"открывает функции по управлению разделом"
+"    почти в каждом разделе бота есть меню администратора, которое открывает"
+" функции по управлению разделом"
 msgstr ""
 
 #: src/bot/handlers/common.py:49
@@ -91,12 +285,32 @@ msgstr ""
 msgid "Hello , {username}!"
 msgstr ""
 
-#: src/bot/handlers/common.py:61 src/bot/handlers/common.py:69
-#: src/bot/handlers/common.py:76
+#: src/bot/handlers/common.py:61
+msgid ""
+"👋 Рады видеть тебя в нашем ITAM.Bot!\n"
+"\n"
+"❗ Настоятельно просим тебя перейти в меню ⚙️ Профиль и заполнить свои "
+"данные, это позволит тебе получить доступ ко всем нашим крутым функциям. \n"
+"(PS мы готовим большое обновление, которе позволит тебе получать плюшки за "
+"активность!)\n"
+"\n"
+"👀 Заходи в раздел 🏢 Клубы и подпишись на клубы, которые тебе интересны!"
+msgstr ""
+"👋 Рады видеть тебя в нашем ITAM.Bot!\n"
+"\n"
+"❗ Настоятельно просим тебя перейти в меню ⚙️ Профиль и заполнить свои "
+"данные, это позволит тебе получить доступ ко всем нашим крутым функциям. \n"
+"(PS мы готовим большое обновление, которе позволит тебе получать плюшки за "
+"активность!)\n"
+"\n"
+"👀 Заходи в раздел 🏢 Клубы и подпишись на клубы, которые тебе интересны!"
+
+#: src/bot/handlers/common.py:66 src/bot/handlers/common.py:74
+#: src/bot/handlers/common.py:81
 msgid "Текст главного меню"
 msgstr ""
 
-#: src/bot/handlers/common.py:90 src/bot/handlers/common.py:105
+#: src/bot/handlers/common.py:95 src/bot/handlers/common.py:110
 msgid "Текст помощи на /help для главного меню"
 msgstr ""
 
@@ -185,7 +399,7 @@ msgstr ""
 msgid "ITAM contacts"
 msgstr ""
 
-#: src/bot/handlers/profile.py:75
+#: src/bot/handlers/profile.py:78
 msgid ""
 "Что ты хочешь отредактировать?\n"
 "\n"
@@ -209,32 +423,32 @@ msgid ""
 "{company}"
 msgstr ""
 
-#: src/bot/handlers/profile.py:78 src/bot/handlers/profile.py:79
-#: src/bot/handlers/profile.py:82 src/bot/handlers/profile.py:85
-#: src/bot/handlers/profile.py:88 src/bot/handlers/profile.py:91
-#: src/bot/handlers/profile.py:94 src/bot/handlers/profile.py:96
-#: src/bot/handlers/profile.py:106 src/bot/handlers/profile.py:107
-#: src/bot/handlers/profile.py:110 src/bot/handlers/profile.py:113
-#: src/bot/handlers/profile.py:116 src/bot/handlers/profile.py:119
-#: src/bot/handlers/profile.py:122 src/bot/handlers/profile.py:124
+#: src/bot/handlers/profile.py:81 src/bot/handlers/profile.py:82
+#: src/bot/handlers/profile.py:85 src/bot/handlers/profile.py:88
+#: src/bot/handlers/profile.py:91 src/bot/handlers/profile.py:94
+#: src/bot/handlers/profile.py:97 src/bot/handlers/profile.py:99
+#: src/bot/handlers/profile.py:109 src/bot/handlers/profile.py:110
+#: src/bot/handlers/profile.py:113 src/bot/handlers/profile.py:116
+#: src/bot/handlers/profile.py:119 src/bot/handlers/profile.py:122
+#: src/bot/handlers/profile.py:125 src/bot/handlers/profile.py:127
 msgid "Не указано"
 msgstr ""
 
-#: src/bot/handlers/profile.py:95 src/bot/handlers/profile.py:123
+#: src/bot/handlers/profile.py:98 src/bot/handlers/profile.py:126
 msgid "Yes"
 msgstr ""
 
-#: src/bot/handlers/profile.py:95 src/bot/handlers/profile.py:123
+#: src/bot/handlers/profile.py:98 src/bot/handlers/profile.py:126
 msgid "No"
 msgstr ""
 
-#: src/bot/handlers/profile.py:99 src/bot/handlers/profile.py:127
+#: src/bot/handlers/profile.py:102 src/bot/handlers/profile.py:130
 msgid ""
 "Профиль не заполнен(\n"
 "Что ты хочешь отредактировать?"
 msgstr ""
 
-#: src/bot/handlers/profile.py:103
+#: src/bot/handlers/profile.py:106
 msgid ""
 "<b>⚙️ Профиль</b>\n"
 "\n"
@@ -259,101 +473,189 @@ msgid ""
 "\n"
 msgstr ""
 
-#: src/bot/handlers/profile.py:133 src/bot/handlers/profile.py:234
-#: src/bot/handlers/profile.py:419
+#: src/bot/handlers/profile.py:136 src/bot/handlers/profile.py:237
+#: src/bot/handlers/profile.py:465
 msgid "ProfileMenu text"
 msgstr ""
 
-#: src/bot/handlers/profile.py:153
+#: src/bot/handlers/profile.py:156
 msgid "Error"
 msgstr ""
 
-#: src/bot/handlers/profile.py:161
+#: src/bot/handlers/profile.py:164
 msgid "Введи свое ФИО через пробел"
 msgstr ""
 
-#: src/bot/handlers/profile.py:165
+#: src/bot/handlers/profile.py:168
 msgid "Введи свой email в домене edu.misis.ru"
 msgstr ""
 
-#: src/bot/handlers/profile.py:169
+#: src/bot/handlers/profile.py:172
 msgid "Введи свою учебную группу (пример: БИВТ)"
 msgstr ""
 
-#: src/bot/handlers/profile.py:173
+#: src/bot/handlers/profile.py:176
 msgid "Ссылка на портфолио с проектами (github/gitlab/notion/etc...)"
 msgstr ""
 
-#: src/bot/handlers/profile.py:179
+#: src/bot/handlers/profile.py:182
 msgid "Выбери направления разработки, в которых ты специализируешься"
 msgstr ""
 
-#: src/bot/handlers/profile.py:183
+#: src/bot/handlers/profile.py:186
 msgid "Выбери стек технологий с которымы ты хорошо знаком"
 msgstr ""
 
-#: src/bot/handlers/profile.py:187
+#: src/bot/handlers/profile.py:190
 msgid "Тут ты можешь оставить дополнительные ссылки на соцсети / резюме"
 msgstr ""
 
-#: src/bot/handlers/profile.py:193
+#: src/bot/handlers/profile.py:196
 msgid "Готов ли ты стать ментором"
 msgstr ""
 
-#: src/bot/handlers/profile.py:197
+#: src/bot/handlers/profile.py:200
 msgid "Введи название компании, в которой ты работаешь, и должность (если есть)"
 msgstr ""
 
-#: src/bot/handlers/profile.py:259
+#: src/bot/handlers/profile.py:262
 msgid "Данные сохранены"
 msgstr ""
 
-#: src/bot/handlers/profile.py:297 src/bot/handlers/profile.py:314
-#: src/bot/handlers/profile.py:402
+#: src/bot/handlers/profile.py:300 src/bot/handlers/profile.py:404
+#: src/bot/handlers/profile.py:448
 msgid "Меню администратора"
 msgstr ""
 
-#: src/bot/handlers/profile.py:332
+#: src/bot/handlers/profile.py:318
+msgid ""
+"Введите время среза базы данных в формате yyyy-mm-dd HH:MM:SS (Пример: "
+"2001-09-11 12:00:00"
+msgstr ""
+"Введите время среза базы данных в формате yyyy-mm-dd HH:MM:SS (Пример: "
+"2001-09-11 12:00:00"
+
+#: src/bot/handlers/profile.py:345
 msgid "Выберите права доступа"
 msgstr ""
 
-#: src/bot/handlers/profile.py:395
+#: src/bot/handlers/profile.py:398
+msgid "Пожалуйста подождите..."
+msgstr "Пожалуйста подождите..."
+
+#: src/bot/handlers/profile.py:441
 msgid ""
 "Ссылка для добавление администратора (действительна 30 минут): \n"
 " {url}"
 msgstr ""
 
-#: src/bot/handlers/profile.py:415
+#: src/bot/handlers/profile.py:461
 msgid "ProfileForm cancel message"
 msgstr ""
 
-#: src/bot/handlers/profile.py:444
+#: src/bot/handlers/profile.py:490
 msgid "ProfileForm error fio state"
 msgstr ""
 
-#: src/bot/handlers/profile.py:464
+#: src/bot/handlers/profile.py:510
 msgid "ProfileForm error email state"
 msgstr ""
 
-#: src/bot/handlers/profile.py:495
+#: src/bot/handlers/profile.py:541
 msgid "ProfileForm error group state"
 msgstr ""
 
-#: src/bot/handlers/profile.py:521
+#: src/bot/handlers/profile.py:567
 msgid "ProfileForm error github state"
 msgstr ""
 
-#: src/bot/handlers/profile.py:589
+#: src/bot/handlers/profile.py:635
 msgid "ProfileForm error skills state"
 msgstr ""
 
-#: src/bot/handlers/profile.py:613
+#: src/bot/handlers/profile.py:659
 msgid "Не смог открыть ссылку: {url}"
 msgstr ""
 
-#: src/bot/handlers/profile.py:648
+#: src/bot/handlers/profile.py:694
 msgid "ProfileForm error company state"
 msgstr ""
+
+#: src/bot/handlers/services.py:35
+msgid ""
+"🧩 <b>Сервисы ITAM</b>\n"
+"\n"
+"Выбери сервис, чтобы узнать подробнее:"
+msgstr ""
+"🧩 <b>ITAM services</b>\n"
+"\n"
+"Pick a service to learn more:"
+
+#: src/bot/handlers/services.py:39
+msgid ""
+"🧩 <b>Сервисы ITAM</b>\n"
+"\n"
+"Список сервисов скоро появится"
+msgstr ""
+"🧩 <b>ITAM services</b>\n"
+"\n"
+"The list of services will appear soon"
+
+#: src/bot/handlers/services.py:56
+msgid "Сервис не найден"
+msgstr "Service not found"
+
+#: src/bot/handlers/services.py:58
+msgid ""
+"<b>{title}</b>\n"
+"\n"
+"{description}"
+msgstr ""
+"<b>{title}</b>\n"
+"\n"
+"{description}"
+
+#: src/bot/keyboards/activities.py:34
+msgid "🗓 Мероприятия"
+msgstr "🗓 Events"
+
+#: src/bot/keyboards/activities.py:40
+msgid "📚 Курсы"
+msgstr "📚 Courses"
+
+#: src/bot/keyboards/activities.py:46
+msgid "🔎 Найти активность"
+msgstr "🔎 Find an activity"
+
+#: src/bot/keyboards/activities.py:52
+msgid "📝 Мои записи"
+msgstr "📝 My registrations"
+
+#: src/bot/keyboards/activities.py:58 src/bot/keyboards/activities.py:83
+#: src/bot/keyboards/activities.py:125 src/bot/keyboards/activities.py:152
+#: src/bot/keyboards/broadcast.py:39 src/bot/keyboards/clubs.py:53
+#: src/bot/keyboards/coworking.py:32 src/bot/keyboards/coworking_admin.py:21
+#: src/bot/keyboards/coworking_admin.py:108 src/bot/keyboards/itam.py:57
+#: src/bot/keyboards/itam.py:82 src/bot/keyboards/menu.py:117
+#: src/bot/keyboards/menu.py:165 src/bot/keyboards/profile.py:129
+#: src/bot/keyboards/profile.py:213 src/bot/keyboards/profile.py:231
+#: src/bot/keyboards/profile.py:250 src/bot/keyboards/profile.py:279
+#: src/bot/keyboards/profile.py:310 src/bot/keyboards/profile.py:333
+#: src/bot/keyboards/services.py:32 src/bot/keyboards/services.py:50
+msgid "↩️ Назад"
+msgstr ""
+
+#: src/bot/keyboards/activities.py:100
+msgid "✅ Записаться"
+msgstr "✅ Sign up"
+
+#: src/bot/keyboards/activities.py:109
+msgid "🎟 Отметить посещение"
+msgstr "🎟 Check in"
+
+#: src/bot/keyboards/activities.py:117
+msgid "❌ Отменить запись"
+msgstr "❌ Cancel registration"
 
 #: src/bot/keyboards/broadcast.py:27
 msgid "📢 Отправить сейчас"
@@ -361,17 +663,6 @@ msgstr ""
 
 #: src/bot/keyboards/broadcast.py:33
 msgid "📅 Запланировать рассылку"
-msgstr ""
-
-#: src/bot/keyboards/broadcast.py:39 src/bot/keyboards/clubs.py:53
-#: src/bot/keyboards/coworking.py:32 src/bot/keyboards/coworking_admin.py:21
-#: src/bot/keyboards/coworking_admin.py:108 src/bot/keyboards/itam.py:57
-#: src/bot/keyboards/itam.py:82 src/bot/keyboards/menu.py:103
-#: src/bot/keyboards/menu.py:147 src/bot/keyboards/profile.py:129
-#: src/bot/keyboards/profile.py:213 src/bot/keyboards/profile.py:231
-#: src/bot/keyboards/profile.py:250 src/bot/keyboards/profile.py:279
-#: src/bot/keyboards/profile.py:310 src/bot/keyboards/profile.py:333
-msgid "↩️ Назад"
 msgstr ""
 
 #: src/bot/keyboards/broadcast.py:50
@@ -383,12 +674,12 @@ msgid "❌ Отменить"
 msgstr ""
 
 #: src/bot/keyboards/clubs.py:20 src/bot/keyboards/coworking.py:19
-#: src/bot/keyboards/menu.py:90
+#: src/bot/keyboards/menu.py:104
 msgid "Отписаться"
 msgstr ""
 
 #: src/bot/keyboards/clubs.py:27 src/bot/keyboards/coworking.py:26
-#: src/bot/keyboards/menu.py:97
+#: src/bot/keyboards/menu.py:111
 msgid "Подписаться"
 msgstr ""
 
@@ -434,10 +725,6 @@ msgstr ""
 msgid "Закрыть коворкинг"
 msgstr ""
 
-#: src/bot/keyboards/itam.py:24
-msgid "📰 Дайджест"
-msgstr ""
-
 #: src/bot/keyboards/itam.py:30
 msgid "🚀 Наши возможности"
 msgstr ""
@@ -466,53 +753,65 @@ msgstr ""
 msgid "🔧 Администрирование"
 msgstr ""
 
-#: src/bot/keyboards/menu.py:39
+#: src/bot/keyboards/menu.py:41
 msgid "👥 Коворкинг"
 msgstr ""
 
-#: src/bot/keyboards/menu.py:45
+#: src/bot/keyboards/menu.py:47
+msgid "🗓 Активности"
+msgstr "🗓 Activities"
+
+#: src/bot/keyboards/menu.py:53
 msgid "🤍 ITAM"
 msgstr ""
 
-#: src/bot/keyboards/menu.py:51
+#: src/bot/keyboards/menu.py:59
+msgid "🧩 Сервисы ITAM"
+msgstr "🧩 ITAM services"
+
+#: src/bot/keyboards/menu.py:65
 msgid "🏢 Клубы"
 msgstr ""
 
-#: src/bot/keyboards/menu.py:57
+#: src/bot/keyboards/menu.py:71
 msgid "⚙️ Профиль"
 msgstr ""
 
-#: src/bot/keyboards/menu.py:76
+#: src/bot/keyboards/menu.py:90
 msgid "ℹ️ О коворкинге"
 msgstr ""
 
-#: src/bot/keyboards/menu.py:83
+#: src/bot/keyboards/menu.py:97
 msgid "📝 Статус"
 msgstr ""
 
-#: src/bot/keyboards/menu.py:110
+#: src/bot/keyboards/menu.py:124
 msgid "🔧 Меню администратора"
 msgstr ""
 
-#: src/bot/keyboards/menu.py:121
+#: src/bot/keyboards/menu.py:135
 msgid "🖥️ Хакатон клуб"
 msgstr ""
 
-#: src/bot/keyboards/menu.py:125
+#: src/bot/keyboards/menu.py:139
 msgid "🎨 Design клуб"
 msgstr ""
 
-#: src/bot/keyboards/menu.py:131
+#: src/bot/keyboards/menu.py:145
 msgid "🎮 Gamedev клуб"
 msgstr ""
 
-#: src/bot/keyboards/menu.py:135
+#: src/bot/keyboards/menu.py:149
 msgid "🧠 AI Knowledge клуб"
 msgstr ""
 
-#: src/bot/keyboards/menu.py:141
+#: src/bot/keyboards/menu.py:155
 msgid "🤖 Клуб робототехники"
 msgstr ""
+
+#: src/bot/keyboards/menu.py:159
+msgid "🏆 Клуб ACM MISIS"
+msgstr "🏆 Клуб ACM MISIS"
 
 #: src/bot/keyboards/profile.py:122
 msgid "🤷‍♂️ Изменить данные"
@@ -577,6 +876,10 @@ msgstr ""
 #: src/bot/keyboards/profile.py:304
 msgid "Добавить админа"
 msgstr ""
+
+#: src/bot/keyboards/services.py:44
+msgid "🚀 Перейти"
+msgstr "🚀 Open"
 
 #~ msgid ""
 #~ "Вы получили права админисратора\n"
@@ -661,5 +964,8 @@ msgstr ""
 #~ msgstr ""
 
 #~ msgid "Изменить статус"
+#~ msgstr ""
+
+#~ msgid "📰 Дайджест"
 #~ msgstr ""
 

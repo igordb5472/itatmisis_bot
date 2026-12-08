@@ -18,6 +18,8 @@ from .middlewares import (
     UserMiddleware,
     CoworkingMiddleware,
     ClubMiddleware,
+    ActivitiesMiddleware,
+    ITAMServicesMiddleware,
     Localization,
     SettingsMiddleware,
     BotMiddleware,
@@ -25,10 +27,21 @@ from .middlewares import (
 )
 
 
-from .handlers import common, coworking, profile, club, itam, broadcast
+from .handlers import (
+    common,
+    coworking,
+    activities,
+    services,
+    profile,
+    club,
+    itam,
+    broadcast,
+)
 
 from repositories.coworking import CoworkingRepositoryPostgres
 from repositories.club import ClubRepositoryPostgres
+from repositories.activities import ActivitiesRepositoryPostgres
+from repositories.services import ITAMServicesRepositoryPostgres
 from repositories.users import UserRepositoryPostgres
 from .settings import Settings
 
@@ -67,6 +80,8 @@ async def main() -> None:
     user_repo = UserRepositoryPostgres(pg_connection)
     coworking_repo = CoworkingRepositoryPostgres(pg_connection)
     club_repo = ClubRepositoryPostgres(pg_connection)
+    activities_repo = ActivitiesRepositoryPostgres(pg_connection)
+    services_repo = ITAMServicesRepositoryPostgres(pg_connection)
     i18n = I18n(path="translations", default_locale="ru", domain="messages")
 
     bot = Bot(settings.bot_token.get_secret_value(), parse_mode=ParseMode.HTML)
@@ -80,8 +95,19 @@ async def main() -> None:
 
     dp.update.middleware(CoworkingMiddleware(user_repo, coworking_repo))
     dp.update.middleware(ClubMiddleware(user_repo, club_repo))
+    dp.update.middleware(ActivitiesMiddleware(user_repo, activities_repo))
+    dp.update.middleware(ITAMServicesMiddleware(services_repo))
     dp.update.middleware(SchedulerMiddleware(scheduler))
-    dp.include_routers(common.router, coworking.router, profile.router, club.router, itam.router, broadcast.router)
+    dp.include_routers(
+        common.router,
+        coworking.router,
+        activities.router,
+        services.router,
+        profile.router,
+        club.router,
+        itam.router,
+        broadcast.router,
+    )
 
     admins = user_repo.get_admins()
     try:
@@ -91,4 +117,3 @@ async def main() -> None:
         pg_connection.close()
         scheduler.shutdown()
         await bot.session.close()
-        sys.exit(0)

@@ -15,7 +15,7 @@
 
 | Класс | `prefix` | Поля | Значения |
 |-------|----------|------|----------|
-| `MainMenuCallback` | `menu` | `next_menu_prefix` | `menu`, `coworking`, `profile`, `help`, `clubs`, `ITAM` |
+| `MainMenuCallback` | `menu` | `next_menu_prefix` | `menu`, `coworking`, `activities`, `services`, `profile`, `help`, `clubs`, `ITAM` |
 | `CoworkingMenuCallback` | `coworking` | `action` | `info`, `status`, `subscribe`, `unsubscribe`, `admin_menu` |
 | `SubscriptionCallback` | `coworking_subscription` | `subscribed: bool` | подписка на коворкинг |
 | `ClubsMenuCallback` | `clubs` | `club` | `hack_club`, `design_club`, `gamedev_club`, `ai_club`, `robot_club`, `acm_club` |
@@ -65,6 +65,22 @@
   `rm_<key>` или `save`. Множественный выбор переносится через `confirms`
   (строка вида `"12,15,17"`).
 
+### Активности (`src/bot/keyboards/activities.py`)
+
+| Класс | `prefix` | Поля | Значения |
+|-------|----------|------|----------|
+| `ActivitiesMenuCallback` | `activities` | `action: ACTIVITIES_ACTIONS`, `kind: str = "all"` | `menu`, `list`, `find`, `my`; `kind` — `all` / `event` / `course` |
+| `ActivityCallback` | `activity` | `activity_id: int`, `action: ACTIVITY_ACTIONS`, `kind: str = "all"` | `card`, `register`, `cancel`, `checkin` |
+
+`kind` переносится через callback, чтобы «Назад» из карточки возвращал в тот же
+список (мероприятия/курсы/результаты поиска).
+
+### Сервисы ITAM (`src/bot/keyboards/services.py`)
+
+| Класс | `prefix` | Поля | Значения |
+|-------|----------|------|----------|
+| `ITAMServicesCallback` | `itam_services` | `action: SERVICES_ACTIONS`, `key_name: str` | `menu`, `card`; `key_name` — значение `itam_services.key_name` |
+
 ### ITAM (`src/bot/keyboards/itam.py`) и рассылки (`broadcast.py`)
 
 | Класс | `prefix` | Поля |
@@ -86,7 +102,7 @@
 | Функция | Тип | Назначение |
 |---------|-----|------------|
 | `base_menu_reply_key()` | Reply | Кнопка «🏠 Главное меню» |
-| `menu_keyboard()` | Inline | Главное меню: Коворкинг, ITAM, Клубы, Профиль (кнопка «Что это такое?» закомментирована) |
+| `menu_keyboard()` | Inline | Главное меню: Коворкинг, Активности, ITAM, Сервисы ITAM, Клубы, Профиль (кнопка «Что это такое?» закомментирована) |
 | `coworking_menu_keyboard(is_admin, subscribed, in_status=False)` | Inline | Статус/О коворкинге, Подписаться/Отписаться, Назад; при `is_admin` — «Меню администратора» |
 | `clubs_menu_keyboard()` | Inline | Сетка из 6 клубов + Назад |
 
@@ -119,6 +135,22 @@
 `Flstk→Fullstack`, `Bd→Backend`, `Fd→Frontend`, `Gdv→GameDev`, `Mob→Mobile`,
 `DO→DevOps`, `ML→ML Engineer`, `UI→UI/UX Designer`, `CD→Communication Design`,
 `PM→Project Manager`.
+
+### `activities.py`
+
+| Функция | Назначение |
+|---------|------------|
+| `activities_menu_keyboard()` | «Мероприятия», «Курсы», «Найти активность», «Мои записи», «Назад» |
+| `activities_list_keyboard(activities, kind)` | Кнопка на каждую активность (название + дата) + «Назад» |
+| `activity_card_keyboard(activity, registration, kind)` | «✅ Записаться» (если есть места и нет записи), «🎟 Отметить посещение» / «❌ Отменить запись» (если записан), «Назад» |
+| `activities_my_keyboard(user_activities)` | Записи пользователя (✅ — посещение отмечено) + «Назад» |
+
+### `services.py`
+
+| Функция | Назначение |
+|---------|------------|
+| `itam_services_keyboard(services)` | По кнопке на каждый сервис ITAM + «Назад» |
+| `itam_service_card_keyboard(service)` | «🚀 Перейти» (если у сервиса есть ссылка) + «Назад» |
 
 ### `itam.py` и `broadcast.py`
 

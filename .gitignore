@@ -1,7 +1,7 @@
-# Исключить .env файлы
+# Исключить .env файлы (шаблон .env.template коммитится)
 .env
-.env.local
-.env*.local
+.env.*
+!.env.template
 
 .venv/
 .idea/

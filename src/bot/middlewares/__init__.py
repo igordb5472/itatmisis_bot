@@ -5,6 +5,8 @@ from .settings import SettingsMiddleware
 from .bot import BotMiddleware
 from .club_controller import ClubMiddleware
 from .scheduler import SchedulerMiddleware
+from .activities_controller import ActivitiesMiddleware
+from .services_repo import ITAMServicesMiddleware
 
 __all__ = [
     "UserMiddleware",
@@ -14,4 +16,6 @@ __all__ = [
     "BotMiddleware",
     "ClubMiddleware",
     "SchedulerMiddleware",
+    "ActivitiesMiddleware",
+    "ITAMServicesMiddleware",
 ]

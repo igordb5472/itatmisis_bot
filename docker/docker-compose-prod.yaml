@@ -13,6 +13,11 @@ services:
       - "redis-config:/usr/local/etc/redis/redis.conf"
     ports:
       - "127.0.0.1:6399:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
   postgres:
     image: postgres:15
     restart: unless-stopped
@@ -25,6 +30,11 @@ services:
       - postgres-data:/var/lib/postgresql/data
     ports:
       - "5322:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
   bot:
       build:
         context: ../
@@ -40,3 +50,8 @@ services:
         - "REDIS_PORT=6399"
         - "TZ=Europe/Moscow"
       command: python3 src/main.py
+      depends_on:
+        postgres:
+          condition: service_healthy
+        redis:
+          condition: service_healthy
